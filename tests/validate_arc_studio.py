@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate ohqs-hoa-arc-3-bid-packet-studio bundled OHQS v1.11.1 data, DOM safety, and link hygiene."""
+"""Validate ohqs-hoa-arc-3-bid-packet-studio bundled OHQS v1.11.2 data, DOM safety, and link hygiene."""
 
 from __future__ import annotations
 
