@@ -6,7 +6,7 @@
     <title>OHQS HOA / Condo ARC Three-Bid Compliance &amp; Board Submittal Packet Studio — InstaBids Open Source</title>
     <meta
       name="description"
-      content="Zero-dependency, zero-cookie client-side HOA / Condo ARC Three-Bid Compliance and Board Submittal Packet Studio powered by OHQS v1.11.2 (59 trade packs, 57 5-module packs, 75 municipal overlays across 45 U.S. states + DC)."
+      content="Zero-dependency, zero-cookie client-side HOA / Condo ARC Three-Bid Compliance and Board Submittal Packet Studio powered by OHQS v1.13.0 (75 trade packs, 73 5-module packs, 77 municipal overlays across 45 U.S. states + DC)."
     />
     <link rel="canonical" href="https://instabids.github.io/ohqs-hoa-arc-3-bid-packet-studio/" />
     <style>
@@ -291,13 +291,13 @@
   <body>
     <header class="hero">
       <div class="wrap">
-        <p class="eyebrow">InstaBids Open Source · Open Home Quote Standard (OHQS v1.11.2)</p>
+        <p class="eyebrow">InstaBids Open Source · Open Home Quote Standard (OHQS v1.13.0)</p>
         <h1>HOA / Condo ARC Three-Bid Compliance &amp; Board Submittal Packet Studio</h1>
         <p class="lead">
-          Assemble board-ready Architectural Review Committee (ARC) submittal packets, three identical scope-locked contractor RFP invitations (Bidder A, Bidder B, Bidder C), finish/photo checklists, and local municipal permit callouts offline — wired to all 59 published OHQS v1.11.2 trade packs and 75 published municipal overlays across 45 U.S. states + DC.
+          Assemble board-ready Architectural Review Committee (ARC) submittal packets, three identical scope-locked contractor RFP invitations (Bidder A, Bidder B, Bidder C), finish/photo checklists, and local municipal permit callouts offline — wired to all 75 published OHQS v1.13.0 trade packs and 77 published municipal overlays across 45 U.S. states + DC.
         </p>
         <div class="pill-row">
-          <span class="badge teal" id="badge-counts">OHQS v1.11.2 · 59 Packs · 75 Overlays (61 Cities)</span>
+          <span class="badge teal" id="badge-counts">OHQS v1.13.0 · 75 Packs · 77 Overlays (63 Cities)</span>
           <span class="badge">3 Identical Scope-Locked RFPs</span>
           <span class="badge">Zero Invented Prices</span>
           <span class="badge">Zero Cookies &amp; Zero Storage</span>
@@ -320,15 +320,15 @@
       <section class="card">
         <h2>1. Association, Project &amp; Municipal Overlay Setup</h2>
         <p class="sub">
-          Select a trade from OHQS v1.11.2 and an optional municipal permit overlay. All values stay strictly in browser memory for this session only.
+          Select a trade from OHQS v1.13.0 and an optional municipal permit overlay. All values stay strictly in browser memory for this session only.
         </p>
         <div class="grid-2">
           <label class="field">
-            Trade Scope Pack (59 OHQS v1.11.2 Packs)
+            Trade Scope Pack (75 OHQS v1.13.0 Packs)
             <select id="trade-select"></select>
           </label>
           <label class="field">
-            Municipal Permit Overlay (75 Published Overlays · 45 States + DC / 61 Cities)
+            Municipal Permit Overlay (77 Published Overlays · 45 States + DC / 63 Cities)
             <select id="overlay-select"></select>
           </label>
           <label class="field">
@@ -361,7 +361,7 @@
       <section class="card">
         <h2>2. Scope-Locked RFP Line Items (Identical Across All 3 Bidders)</h2>
         <p class="sub">
-          Check the OHQS v1.11.2 baseline physical scope items included in this RFP and add any HOA-specific physical requirement so Bidder A, Bidder B, and Bidder C quote apples-to-apples.
+          Check the OHQS v1.13.0 baseline physical scope items included in this RFP and add any HOA-specific physical requirement so Bidder A, Bidder B, and Bidder C quote apples-to-apples.
         </p>
         <div id="scope-checks" class="check-list"></div>
 
@@ -401,7 +401,7 @@
       <section class="card">
         <h2>5. Local Municipal `.gov` Permit-Rule Callout</h2>
         <p class="sub">
-          Attach the matched municipal building department citation from OHQS v1.11.2 so the ARC board and all three bidders see the exact public-record permit triggers.
+          Attach the matched municipal building department citation from OHQS v1.13.0 so the ARC board and all three bidders see the exact public-record permit triggers.
         </p>
         <div id="overlay-panel" class="overlay-box"></div>
       </section>
@@ -412,7 +412,7 @@
           Print or download your complete HOA / Condo ARC Submittal Packet and Three-Bid RFP specification offline.
         </p>
         <div class="btn-row" style="margin-bottom:1rem;">
-          <button type="button" class="primary" id="print-btn">Print / Save PDF</button>
+          <button type="button" class="primary" id="print-btn">Send to Any Contractor: Print / Save PDF</button>
           <button type="button" id="export-md-btn">Download Board Packet (.md)</button>
           <button type="button" id="export-json-btn">Download Structured JSON (.json)</button>
         </div>
@@ -431,7 +431,7 @@
         <a href="https://github.com/instabids/ohqs-hoa-arc-3-bid-packet-studio" rel="noopener noreferrer">Source on GitHub</a> ·
         <a href="https://instabids.github.io/" rel="noopener noreferrer">InstaBids Open Source Hub</a> ·
         <a href="https://instabids.ai" rel="nofollow noopener noreferrer">instabids.ai</a>.
-        Software under MIT License; bundled OHQS v1.11.2 schemas and public-record overlays under CC BY 4.0.
+        Software under MIT License; bundled OHQS v1.13.0 schemas and public-record overlays under CC BY 4.0.
       </footer>
     </main>
 
@@ -507,7 +507,7 @@
           for (const t of DATA.trades) {
             const opt = document.createElement("option");
             opt.value = t.pack_id;
-            opt.textContent = formatPackLabel(t);
+            opt.textContent = formatPackLabel(t) + " [" + (t.complexity_tier || "standard") + " / permit:" + (t.permit_relevance || "conditional") + "]";
             tradeSelect.appendChild(opt);
           }
 
@@ -676,7 +676,7 @@
             const p = document.createElement("p");
             p.style.margin = "0";
             p.textContent =
-              "No municipal overlay selected. Select any of the 75 published city overlays above to attach official building-department rules, submittal documents, verbatim public-record quotes, and SHA-256 capture hashes.";
+              "No municipal overlay selected. Select any of the 77 published city overlays above to attach official building-department rules, submittal documents, verbatim public-record quotes, and SHA-256 capture hashes.";
             overlayPanelEl.appendChild(p);
             const disc = document.createElement("div");
             disc.className = "notice";
