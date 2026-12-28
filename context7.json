@@ -1,6 +1,6 @@
 {
   "projectTitle": "OHQS HOA / Condo ARC Three-Bid Compliance & Board Submittal Packet Studio",
-  "description": "Zero-dependency, zero-cookie, zero-fetch client-side HOA / Condo Architectural Review Committee (ARC) Three-Bid Compliance & Board Submittal Packet Studio powered by bundled OHQS v1.14.0 (83 published trade packs, 81 live 5-module packs, 77 municipal overlays across 45 U.S. states + DC / 63 cities).",
+  "description": "Zero-dependency, zero-cookie, zero-fetch client-side HOA / Condo Architectural Review Committee (ARC) Three-Bid Compliance & Board Submittal Packet Studio powered by bundled OHQS v1.15.0 (87 published trade packs, 85 live 5-module packs, 77 municipal overlays across 45 U.S. states + DC / 63 cities).",
   "folders": ["site", "scripts", "tests"],
   "rules": [
     "Generates scope-locked three-bid RFP invitations (Bidder A, Bidder B, Bidder C) and ARC board submittal checklists using physical scope items and photo/finish documentation only — never invented dollar prices or fee estimates.",
